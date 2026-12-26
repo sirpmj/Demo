@@ -7,7 +7,9 @@ window.CONFIG = {
 (function () {
   var cfg = {};
   try { cfg = JSON.parse(localStorage.getItem("cfg_" + CONFIG.SHEET_ID) || "{}"); } catch (e) {}
-  var MAP = [["डेमो समाज", "SamajName"], ["DEMO SAMAJ", "BankAccName"], ["डेमो नगर", "City"], ["9000000000", "ContactPhone"]];
+  var MAP = [["डेमो समाज", "SamajName"], ["DEMO SAMAJ", "BankAccName"], ["डेमो नगर", "City"], ["9000000000", "ContactPhone"],
+    ["डेमो क्षेत्र", "Region"], ["डेमोजाति", "Community"], ["डेमोदेव", "Devta"], ["डेमो भवन", "EventVenue"], ["डेमो तारीख", "EventDate"],
+    ["Demo Nagar", "CityEnglish"], ["Demo Region", "RegionEnglish"], ["Demo Community", "CommunityEnglish"], ["Demo Hall", "EventVenueEnglish"]];
   function swap(s) {
     MAP.forEach(function (m) { if (cfg[m[1]]) s = s.split(m[0]).join(cfg[m[1]]); });
     return s;
@@ -19,14 +21,39 @@ window.CONFIG = {
     if (h) { var x = h; try { x = decodeURIComponent(h); } catch (e) {} if (swap(x) !== x) n.setAttribute("href", /^tel:/.test(h) ? swap(x) : encodeURI(swap(x))); }
     for (var c = n.firstChild; c; c = c.nextSibling) walk(c);
   }
-  function paint() { if (document.body) walk(document.body); var t = swap(document.title); if (t !== document.title) document.title = t; }
+  function paint() { if (document.body) walk(document.body); [].forEach.call(document.querySelectorAll("textarea,input[type=text]"), function (el) { var v = swap(el.value); if (v !== el.value) el.value = v; }); var t = swap(document.title); if (t !== document.title) document.title = t; }
   window.applyCfg = function (s) {
     var changed = false;
+    var logo = String((s || {}).LogoUrl || "").trim();
+    if (logo) { try { localStorage.setItem("logo_" + CONFIG.SHEET_ID, logo); } catch (e) {} setLogo(logo); }
     MAP.forEach(function (m) { var v = String((s || {})[m[1]] || "").trim(); if (v && v !== cfg[m[1]]) { cfg[m[1]] = v; changed = true; } });
     try { if (typeof BANK !== "undefined") [["name","BankAccName"],["bank","BankName"],["acc","BankAcc"],["ifsc","BankIFSC"],["upi","BankUPI"]].forEach(function (p) { if (s[p[1]]) BANK[p[0]] = String(s[p[1]]).trim(); }); } catch (e) {}
     if (changed) { try { localStorage.setItem("cfg_" + CONFIG.SHEET_ID, JSON.stringify(cfg)); } catch (e) {} paint(); }
   };
-  /* WhatsApp message mein bhi naam badle */
+  function setLogo(u) {
+    [].forEach.call(document.querySelectorAll('img[src*="Logo-"],img[src*="favicon"],link[rel*="icon"]'), function (el) { el.setAttribute(el.tagName === "LINK" ? "href" : "src", u); });
+  }
+  /* message, UPI link, copy aur poster image mein bhi naam badle */
+  var enc0 = window.encodeURIComponent;
+  window.encodeURIComponent = function (s) { return enc0(typeof s === "string" ? swap(s) : s); };
+  if (window.CanvasRenderingContext2D) ["fillText", "strokeText", "measureText"].forEach(function (n) {
+    var f = CanvasRenderingContext2D.prototype[n];
+    CanvasRenderingContext2D.prototype[n] = function (s) { var a = [].slice.call(arguments); a[0] = swap(String(s)); return f.apply(this, a); };
+  });
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    var wt = navigator.clipboard.writeText.bind(navigator.clipboard);
+    navigator.clipboard.writeText = function (s) { return wt(swap(String(s))); };
+  }
+  /* har page khud Settings tab padh le */
+  function loadSettings() {
+    fetch(CONFIG.WEB_APP_URL, { method: "POST", body: JSON.stringify({ action: "readSheets", bundle: "public" }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var s = {};
+        ((j.sheets || {}).Settings || []).forEach(function (r) { if (r.Key) s[String(r.Key).trim()] = String(r.Value || "").trim(); });
+        window.applyCfg(s);
+      }).catch(function () {});
+  }
   var open0 = window.open;
   window.open = function (u) {
     var a = [].slice.call(arguments);
@@ -35,6 +62,8 @@ window.CONFIG = {
   };
   document.addEventListener("DOMContentLoaded", function () {
     paint();
+    try { var l = localStorage.getItem("logo_" + CONFIG.SHEET_ID); if (l) setLogo(l); } catch (e) {}
+    loadSettings();
     new MutationObserver(function (list) { list.forEach(function (r) { r.addedNodes.forEach(walk); if (r.type === "characterData") walk(r.target); }); })
       .observe(document.body, { childList: true, subtree: true, characterData: true });
     setInterval(function () { try { if (typeof SETTINGS !== "undefined" && SETTINGS) applyCfg(SETTINGS); } catch (e) {} }, 1000);
