@@ -11,7 +11,7 @@ window.CONFIG = {
     ["डेमो क्षेत्र", "Region"], ["डेमोजाति", "Community"], ["डेमोदेव", "Devta"], ["डेमो भवन", "EventVenue"], ["डेमो तारीख", "EventDate"],
     ["Demo Nagar", "CityEnglish"], ["Demo Region", "RegionEnglish"], ["Demo Community", "CommunityEnglish"], ["Demo Hall", "EventVenueEnglish"]];
   function swap(s) {
-    MAP.forEach(function (m) { if (cfg[m[1]]) s = s.split(m[0]).join(cfg[m[1]]); });
+    MAP.forEach(function (m) { if (cfg[m[1]] || cfg._ok) s = s.split(m[0]).join(cfg[m[1]] || ""); });
     return s;
   }
   function walk(n) {
@@ -23,13 +23,21 @@ window.CONFIG = {
   }
   function paint() { if (document.body) walk(document.body); [].forEach.call(document.querySelectorAll("textarea,input[type=text]"), function (el) { var v = swap(el.value); if (v !== el.value) el.value = v; }); var t = swap(document.title); if (t !== document.title) document.title = t; }
   window.applyCfg = function (s) {
-    var changed = false;
+    if (!s || !Object.keys(s).length) return;
+    var changed = !cfg._ok, stale = false;
+    var had = !!cfg._ok;
+    cfg._ok = 1;
     var logo = String((s || {}).LogoUrl || "").trim();
     if (logo) { try { localStorage.setItem("logo_" + CONFIG.SHEET_ID, logo); } catch (e) {} setLogo(logo); }
-    MAP.forEach(function (m) { var v = String((s || {})[m[1]] || "").trim(); if (v && v !== cfg[m[1]]) { cfg[m[1]] = v; changed = true; } });
+    MAP.forEach(function (m) { var v = String((s || {})[m[1]] || "").trim(); if (v !== (cfg[m[1]] || "")) { if (cfg[m[1]] || had) stale = true; cfg[m[1]] = v; changed = true; } });
     try { if (typeof BANK !== "undefined") [["name","BankAccName"],["bank","BankName"],["acc","BankAcc"],["ifsc","BankIFSC"],["upi","BankUPI"]].forEach(function (p) { if (s[p[1]]) BANK[p[0]] = String(s[p[1]]).trim(); }); } catch (e) {}
     if (changed) { try { localStorage.setItem("cfg_" + CONFIG.SHEET_ID, JSON.stringify(cfg)); } catch (e) {} paint(); }
+    document.documentElement.style.visibility = "";
+    /* Sheet mein value badli ho to page ek baar dobara load */
+    if (stale) { try { var k = "rl_" + JSON.stringify(cfg); if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, "1"); location.reload(); } } catch (e) {} }
   };
+  /* pehli baar Settings aane tak page chhupa (max 6 second) */
+  if (!cfg._ok) { document.documentElement.style.visibility = "hidden"; setTimeout(function () { document.documentElement.style.visibility = ""; }, 6000); }
   function setLogo(u) {
     [].forEach.call(document.querySelectorAll('img[src*="Logo-"],img[src*="favicon"],link[rel*="icon"]'), function (el) { el.setAttribute(el.tagName === "LINK" ? "href" : "src", u); });
   }
