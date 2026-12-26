@@ -4008,7 +4008,7 @@ async function renderMainDashboard(forceFresh){
 
     const bankBalance = fundLedgerData.reduce((s, r) => {
       const mode = String(r["Mode"] || "").trim().toLowerCase();
-      if (mode === "bank" || mode === "upi") return s + toNumber(r["Credit"]) - toNumber(r["Debit"]);
+      if (mode === "bank" || mode === "upi" || mode === "cheque") return s + toNumber(r["Credit"]) - toNumber(r["Debit"]);
       return s;
     }, 0);
 
