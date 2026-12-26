@@ -8,7 +8,7 @@ window.CONFIG = {
   var cfg = {};
   try { cfg = JSON.parse(localStorage.getItem("cfg_" + CONFIG.SHEET_ID) || "{}"); } catch (e) {}
   var MAP = [["डेमो समाज", "SamajName"], ["DEMO SAMAJ", "BankAccName"], ["डेमो नगर", "City"], ["9000000000", "ContactPhone"],
-    ["डेमो क्षेत्र", "Region"], ["डेमोजाति", "Community"], ["डेमोदेव", "Devta"], ["डेमो भवन", "EventVenue"], ["डेमो तारीख", "EventDate"], ["डेमो पंजीकरण", "RegNo"],
+    ["डेमो क्षेत्र", "Region"], ["डेमोजाति", "Community"], ["डेमोदेव", "Devta"], ["डेमो भवन", "EventVenue"], ["डेमो तारीख", "EventDate"], ["डेमो पंजीकरण", "RegNo"], ["डेमो राज्य", "State"],
     ["Demo Nagar", "CityEnglish"], ["Demo Region", "RegionEnglish"], ["Demo Community", "CommunityEnglish"], ["Demo Hall", "EventVenueEnglish"]];
   function swap(s) {
     MAP.forEach(function (m) { if (cfg[m[1]] || cfg._ok) s = s.split(m[0]).join(cfg[m[1]] || ""); });
