@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<script src="config.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7c2d12">
+<title>उपस्थिति दर्ज करें — श्री डेमो समाज</title>
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --brand: #7c2d12; --brand2: #b45309; --ink: #0f172a; --mut: #475569; --line: #e2e8f0; --ok: #15803d; --bad: #b91c1c; --bg: #fff7ed; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Mukta", "Noto Sans Devanagari", "Segoe UI", Arial, sans-serif; background: linear-gradient(180deg, var(--bg), #fff); color: var(--ink); min-height: 100vh; display: flex; justify-content: center; padding: max(14px, env(safe-area-inset-top)) 14px 24px; }
+main { width: 100%; max-width: 440px; }
+.top { display: flex; align-items: center; gap: 12px; margin: 4px 0 14px; }
+.top img { width: 52px; height: 52px; border-radius: 50%; border: 2px solid #fbbf24; background: #fff; }
+.top b { display: block; font-size: 16px; color: var(--brand); line-height: 1.25; }
+.top small { color: var(--mut); font-size: 13px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 16px; box-shadow: 0 6px 20px rgba(124, 45, 18, .08); }
+h1 { margin: 0 0 4px; font-size: 22px; line-height: 1.3; color: var(--brand); }
+.ev { margin: 0 0 14px; font-size: 16px; font-weight: 600; color: var(--ink); }
+label { display: block; font-weight: 600; font-size: 14px; margin: 10px 0 5px; }
+input[type=tel], input[type=text] { width: 100%; font: inherit; font-size: 22px; letter-spacing: 1px; padding: 12px 14px; border: 2px solid #cbd5e1; border-radius: 12px; }
+input[type=text] { font-size: 19px; letter-spacing: 0; }
+input[type=tel]:focus, input[type=text]:focus { outline: none; border-color: var(--brand2); }
+button.guest { background: #0369a1; }
+.note { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; font-size: 15px; background: #e0f2fe; color: #075985; line-height: 1.45; }
+.homebar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
+.homebar button { width: auto; margin: 0; padding: 8px 12px; font-size: 14px; border-radius: 10px; background: #e2e8f0; color: var(--ink); }
+.stick { position: sticky; bottom: 0; margin: 14px -16px -18px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(255,255,255,0), #fff 28%); border-radius: 0 0 18px 18px; }
+.stick button { margin-top: 8px; }
+.stick button:first-child { margin-top: 0; }
+@media (max-width: 400px) { body { padding-left: 10px; padding-right: 10px; } .card { padding: 14px 12px; } .stick { margin: 14px -12px -14px; padding-left: 12px; padding-right: 12px; } h1 { font-size: 20px; } input[type=tel] { font-size: 20px; } input[type=text] { font-size: 17px; } .who .nm { font-size: 21px; } }
+.sugs { margin: -2px 0 8px; }
+.sugs button.sg { display: block; width: 100%; text-align: left; background: #fff; color: var(--ink); border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 12px; margin: 0 0 6px; font-size: 16px; font-weight: 700; }
+.sugs button.sg span { display: block; font-size: 13px; font-weight: 400; color: var(--mut); }
+.famlist label { display:flex; align-items:center; gap:10px; margin:0 0 6px; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:17px; font-weight:600; color:var(--ink); background:#fff; }
+.famlist input { width:22px; height:22px; margin:0; flex:none; }
+.famlist .dn { font-weight:400; color:var(--mut); font-size:14px; margin-left:auto; }
+.or { margin: 16px 0 2px; text-align: center; color: var(--mut); font-size: 14px; }
+button { font: inherit; cursor: pointer; border: 0; border-radius: 12px; padding: 14px 16px; font-size: 17px; font-weight: 700; width: 100%; margin-top: 12px; color: #fff; background: var(--brand); }
+button.sec { background: #e2e8f0; color: var(--ink); }
+button:disabled { opacity: .6; cursor: default; }
+.msg { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 15px; background: #fef3c7; color: #92400e; }
+.msg.bad { background: #fee2e2; color: #991b1b; }
+.who { margin: 12px 0; padding: 14px; border-radius: 14px; background: #fff7ed; border: 1px solid #fed7aa; text-align: center; }
+.who .nm { font-size: 24px; font-weight: 800; line-height: 1.3; color: var(--brand); overflow-wrap: anywhere; }
+.who .sub { margin-top: 4px; color: var(--mut); font-size: 15px; }
+.step { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
+.step button { width: 52px; margin: 0; padding: 8px 0; font-size: 24px; background: #e2e8f0; color: var(--ink); }
+.step output { font-size: 26px; font-weight: 800; min-width: 40px; text-align: center; }
+.ok { text-align: center; }
+.tick { width: 84px; height: 84px; margin: 4px auto 8px; border-radius: 50%; background: var(--ok); color: #fff; display: grid; place-content: center; font-size: 48px; animation: pop .35s ease-out; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.ok h2 { margin: 6px 0 2px; font-size: 22px; color: var(--ok); }
+.links { display: grid; gap: 8px; margin-top: 14px; }
+.links a { display: block; text-decoration: none; text-align: center; padding: 13px; border-radius: 12px; font-weight: 700; font-size: 16px; color: #fff; background: var(--brand2); }
+.links a.b { background: #0369a1; }
+.hint { margin-top: 12px; font-size: 13px; color: var(--mut); text-align: center; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <img src="Logo-192.png" alt="">
+    <div><b>श्री डेमो समाज, डेमो नगर</b><small>स्नेह सम्मेलन · उपस्थिति</small></div>
+  </div>
+
+  <div class="card" aria-live="polite">
+    <section id="vLoad"><h1>कृपया प्रतीक्षा करें…</h1></section>
+
+    <section id="vErr" hidden>
+      <h1 id="eTitle">उपस्थिति दर्ज नहीं हो सकी</h1>
+      <p class="ev" id="eEv"></p>
+      <div class="msg bad" id="eMsg"></div>
+      <button type="button" id="eRetry" class="sec">🔄 फिर से जाँचें</button>
+    </section>
+
+    <section id="vMob" hidden>
+      <h1>अपनी उपस्थिति दर्ज करें</h1>
+      <p class="ev" id="mEv"></p>
+      <label for="mobile">अपना मोबाइल नंबर लिखें (जो समाज में दर्ज है)</label>
+      <input id="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10 अंकों का मोबाइल">
+      <div class="msg bad" id="mMsg" hidden></div>
+      <button type="button" id="mGo">आगे बढ़ें →</button>
+      <div class="or">— या —</div>
+      <button type="button" id="mGuest" class="guest">🙏 मैं अतिथि / परिवार का सदस्य हूँ (सदस्य नहीं / नंबर नहीं मिल रहा)</button>
+    </section>
+
+    <section id="vGuest" hidden>
+      <h1>अतिथि / परिवार का सदस्य के रूप में उपस्थिति</h1>
+      <p class="ev" id="gEv"></p>
+      <div class="note" id="gNote" hidden></div>
+      <label for="gName">आपका नाम *</label>
+      <input id="gName" type="text" maxlength="60" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="पूरा नाम (लिखते ही सदस्य सूची से सुझाव आएँगे)">
+      <div class="sugs" id="gSugN"></div>
+      <label for="gHost">किस परिवार का सदस्य / किस परिवार के मेहमान हैं? (वैकल्पिक)</label>
+      <input id="gHost" type="text" maxlength="60" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="सदस्य का नाम लिखें, सूची से चुनें">
+      <div class="sugs" id="gSug"></div>
+      <label for="gCity">गाँव / शहर</label>
+      <input id="gCity" type="text" maxlength="40" autocapitalize="words" enterkeyhint="next" placeholder="सदस्य चुनने पर अपने आप भर जाएगा">
+      <label for="gMob">मोबाइल नंबर (वैकल्पिक)</label>
+      <input id="gMob" type="tel" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="10 अंकों का मोबाइल">
+      <label>कुल कितने लोग आए हैं? (आप समेत)</label>
+      <div class="step"><button type="button" id="pMinus" aria-label="कम करें">−</button><output id="pVal">1</output><button type="button" id="pPlus" aria-label="बढ़ाएँ">+</button></div>
+      <div class="msg bad" id="gMsg" hidden></div>
+      <div class="stick">
+        <button type="button" id="gGo">✔ मेरी उपस्थिति दर्ज करें</button>
+        <button type="button" id="gBack" class="sec">🏠 चेक-इन होम पर जाएँ</button>
+      </div>
+    </section>
+
+    <section id="vConf" hidden>
+      <h1>क्या आप यही हैं?</h1>
+      <div class="who"><div class="nm" id="cNm"></div><div class="sub" id="cSub"></div></div>
+      <div id="cFam" hidden><label>परिवार के जो सदस्य साथ आए हैं (चुनें)</label><div id="cFamList" class="famlist"></div></div>
+      <label>साथ में कितने लोग आए हैं? (वैकल्पिक)</label>
+      <div class="step"><button type="button" id="gMinus" aria-label="कम करें">−</button><output id="gVal">0</output><button type="button" id="gPlus" aria-label="बढ़ाएँ">+</button></div>
+      <div class="msg bad" id="cMsg" hidden></div>
+      <button type="button" id="cGo">✔ हाँ, मेरी उपस्थिति दर्ज करें</button>
+      <button type="button" id="cBack" class="sec">← दूसरा नंबर</button>
+    </section>
+
+    <section id="vOk" class="ok" hidden>
+      <div class="tick" aria-hidden="true">✓</div>
+      <h2 id="oH">स्वागत है!</h2>
+      <div class="who"><div class="nm" id="oNm"></div><div class="sub" id="oSub"></div></div>
+      <p class="ev" id="oEv" style="margin-bottom:2px"></p>
+      <div id="oNote" class="hint" style="margin-top:2px"></div>
+      <div class="links">
+        <a id="lApp" href="app.html">📱 समाज का ऐप खोलें</a>
+        <a id="lWeb" class="b" href="index.html">🌐 समाज की वेबसाइट देखें</a>
+      </div>
+      <div class="hint">ऐप में अपना खाता, कार्ड और जानकारी देखें। फ़ोन के ब्राउज़र मेन्यू से “होम स्क्रीन पर जोड़ें” दबाकर इसे ऐप की तरह रख सकते हैं।</div>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var API_URL = CONFIG.WEB_APP_URL;
+  var $ = function (id) { return document.getElementById(id); };
+  var q = new URLSearchParams(location.search), CODE = String(q.get("c") || location.hash.replace(/^#/, "") || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  var EVENT = "", guests = 0, MOB = "";
+  function show(id) { ["vLoad", "vErr", "vMob", "vGuest", "vConf", "vOk"].forEach(function (x) { $(x).hidden = x !== id; }); }
+  function call(o) {
+    o.action = "publicCheckin"; o.code = CODE;
+    return fetch(API_URL, { method: "POST", body: JSON.stringify(o) }).then(function (r) { return r.json(); });
+  }
+  function fail(title, msg, ev) { $("eTitle").textContent = title; $("eMsg").textContent = msg; $("eEv").textContent = ev || ""; show("vErr"); }
+  function setMsg(el, t) { el.textContent = t || ""; el.hidden = !t; }
+  function init() {
+    show("vLoad");
+    if (!CODE) { fail("QR ठीक से नहीं खुला", "कृपया स्टैंडी का QR फिर से स्कैन करें, या स्वागत डेस्क पर बताएँ।"); return; }
+    call({ step: "info" }).then(function (r) {
+      if (!r || !r.success) { fail("यह QR काम नहीं कर रहा", (r && r.msg) || "थोड़ी देर बाद फिर कोशिश करें।"); return; }
+      EVENT = r.event; $("mEv").textContent = EVENT;
+      if (!r.open) { fail("अभी उपस्थिति बंद है", "कार्यक्रम शुरू होने पर उपस्थिति चालू होगी। चालू होने पर “फिर से जाँचें” दबाएँ।", EVENT); return; }
+      try { $("mobile").value = localStorage.getItem("smps_ci_mobile") || ""; } catch (e) {}
+      show("vMob");
+    }).catch(function () { fail("इंटरनेट की दिक्कत", "नेटवर्क जाँचकर “फिर से जाँचें” दबाएँ।"); });
+  }
+  function done(r, already) {
+    $("lApp").hidden = false;
+    $("oNm").textContent = r.member.name; $("oSub").textContent = [r.member.city, r.member.id].filter(Boolean).join(" · ");
+    $("oEv").textContent = EVENT; $("oH").textContent = already ? "आपकी उपस्थिति पहले से दर्ज है" : "स्वागत है! उपस्थिति दर्ज हो गई";
+    var t = new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" });
+    $("oNote").textContent = already ? "दोबारा दर्ज करने की ज़रूरत नहीं।" : "समय: " + t + (r.familyMarked ? " · परिवार के " + r.familyMarked + " सदस्य भी दर्ज" : "") + (guests ? " · साथ में " + guests + " लोग" : "");
+    show("vOk");
+  }
+  function renderFam(list) {
+    var box = $("cFamList"); box.innerHTML = ""; $("cFam").hidden = !list.length;
+    list.forEach(function (x) {
+      var l = document.createElement("label"), c = document.createElement("input"); c.type = "checkbox"; c.value = x.id; c.disabled = !!x.already;
+      var sp = document.createElement("span"); sp.textContent = x.name; l.appendChild(c); l.appendChild(sp);
+      if (x.already) { var d = document.createElement("span"); d.className = "dn"; d.textContent = "✔ दर्ज"; l.appendChild(d); }
+      box.appendChild(l);
+    });
+  }
+  function famPicked() { return Array.prototype.slice.call(document.querySelectorAll("#cFamList input:checked")).map(function (c) { return c.value; }); }
+  $("eRetry").onclick = init;
+  $("mGo").onclick = function () {
+    var m = $("mobile").value.replace(/\D/g, "").slice(-10); setMsg($("mMsg"), "");
+    if (m.length !== 10) { setMsg($("mMsg"), "10 अंकों का मोबाइल नंबर लिखें"); return; }
+    $("mGo").disabled = true; $("mGo").textContent = "खोज रहे हैं…";
+    call({ step: "find", mobile: m }).then(function (r) {
+      $("mGo").disabled = false; $("mGo").textContent = "आगे बढ़ें →";
+      if (!r || !r.success) {
+        if (r && r.closed) { fail("अभी उपस्थिति बंद है", r.msg, r.event); return; }
+        if (r && r.notfound) { openGuest(m, "यह मोबाइल नंबर सदस्य सूची में नहीं मिला। अतिथि / परिवार के सदस्य के रूप में अपनी उपस्थिति नीचे दर्ज करें (अगर आप सदस्य हैं तो “चेक-इन होम” पर जाकर सही नंबर डालें)।"); return; }
+        setMsg($("mMsg"), (r && r.msg) || "दोबारा कोशिश करें"); return;
+      }
+      MOB = m; try { localStorage.setItem("smps_ci_mobile", m); } catch (e) {}
+      if (r.already) { done(r, true); return; }
+      $("cNm").textContent = r.member.name; $("cSub").textContent = [r.member.city, r.member.id].filter(Boolean).join(" · "); guests = 0; $("gVal").textContent = "0"; setMsg($("cMsg"), ""); renderFam(r.family || []); show("vConf");
+    }).catch(function () { $("mGo").disabled = false; $("mGo").textContent = "आगे बढ़ें →"; setMsg($("mMsg"), "इंटरनेट की दिक्कत — फिर कोशिश करें"); });
+  };
+  $("mobile").addEventListener("keydown", function (e) { if (e.key === "Enter") $("mGo").click(); });
+  $("gMinus").onclick = function () { guests = Math.max(0, guests - 1); $("gVal").textContent = guests; };
+  $("gPlus").onclick = function () { guests = Math.min(30, guests + 1); $("gVal").textContent = guests; };
+  $("cBack").onclick = function () { show("vMob"); };
+  $("cGo").onclick = function () {
+    $("cGo").disabled = true; $("cGo").textContent = "दर्ज हो रहा है…"; setMsg($("cMsg"), "");
+    call({ step: "mark", mobile: MOB, guests: guests, with: famPicked() }).then(function (r) {
+      $("cGo").disabled = false; $("cGo").textContent = "✔ हाँ, मेरी उपस्थिति दर्ज करें";
+      if (!r || !r.success) { setMsg($("cMsg"), (r && r.msg) || "दर्ज नहीं हुआ — फिर कोशिश करें"); return; }
+      done(r, r.status === "dup");
+    }).catch(function () { $("cGo").disabled = false; $("cGo").textContent = "✔ हाँ, मेरी उपस्थिति दर्ज करें"; setMsg($("cMsg"), "इंटरनेट की दिक्कत — फिर कोशिश करें"); });
+  };
+  var persons = 1;
+  function gMsg(t) { setMsg($("gMsg"), t); }
+  function openGuest(mob, note) {
+    $("gEv").textContent = EVENT; gMsg(""); persons = 1; $("pVal").textContent = "1";
+    $("gMob").value = "";   /* मोबाइल अपने आप नहीं भरेगा — अतिथि खुद लिखेगा */
+    var nEl = $("gNote"); nEl.textContent = note || ""; nEl.hidden = !note;
+    show("vGuest"); loadHL(); try { window.scrollTo(0, 0); } catch (e) {}
+    setTimeout(function () { try { $("gName").focus({ preventScroll: true }); } catch (e) {} }, 80);
+  }
+  function goHome() { setMsg($("mMsg"), ""); show("vMob"); try { window.scrollTo(0, 0); } catch (e) {} }
+  $("mGuest").onclick = function () { openGuest($("mobile").value.replace(/\D/g, "").slice(-10), ""); };
+  $("gBack").onclick = goHome;
+  $("pMinus").onclick = function () { persons = Math.max(1, persons - 1); $("pVal").textContent = persons; };
+  $("pPlus").onclick = function () { persons = Math.min(30, persons + 1); $("pVal").textContent = persons; };
+  $("gGo").onclick = function () {
+    var name = $("gName").value.trim(), mob = $("gMob").value.replace(/\D/g, "").slice(-10); gMsg("");
+    if (name.length < 2) { gMsg("कृपया अपना नाम लिखें"); return; }
+    if ($("gMob").value.trim() && mob.length !== 10) { gMsg("मोबाइल 10 अंकों का लिखें, या खाली छोड़ दें"); return; }
+    $("gGo").disabled = true; $("gGo").textContent = "दर्ज हो रहा है…";
+    call({ step: "guest", name: name, city: $("gCity").value.trim(), mobile: mob, host: $("gHost").value.trim(), persons: persons }).then(function (r) {
+      $("gGo").disabled = false; $("gGo").textContent = "✔ मेरी उपस्थिति दर्ज करें";
+      if (!r || !r.success) { if (r && r.closed) { fail("अभी उपस्थिति बंद है", r.msg, r.event); return; } gMsg((r && r.msg) || "दर्ज नहीं हुआ — फिर कोशिश करें"); return; }
+      var g = r.guest || {}, dup = r.status === "dup";
+      $("lApp").hidden = true;
+      $("oNm").textContent = g.name || name; $("oSub").textContent = ["अतिथि / परिवार", g.city || $("gCity").value.trim()].filter(Boolean).join(" · ");
+      $("oEv").textContent = EVENT; $("oH").textContent = dup ? "आपकी उपस्थिति पहले से दर्ज है" : "स्वागत है! उपस्थिति दर्ज हो गई";
+      var t = new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" });
+      $("oNote").textContent = dup ? "दोबारा दर्ज करने की ज़रूरत नहीं।" : "समय: " + t + " · कुल " + (g.persons || persons) + " लोग";
+      show("vOk");
+    }).catch(function () { $("gGo").disabled = false; $("gGo").textContent = "✔ मेरी उपस्थिति दर्ज करें"; gMsg("इंटरनेट की दिक्कत — फिर कोशिश करें"); });
+  };
+  /* नाम / परिवार का सदस्य लिखते ही सदस्य सूची (Members शीट) से सुझाव — हिंदी या English दोनों में; चुनने पर गाँव/शहर अपने आप भरें */
+  var cityAuto = true;
+  $("gCity").addEventListener("input", function () { cityAuto = !$("gCity").value.trim(); });
+  function fillPlace(x) { var place = [x.gaon, x.city].filter(Boolean).join(", "); if (place && (cityAuto || !$("gCity").value.trim())) { $("gCity").value = place; cityAuto = true; } }
+  /* ⚡ सदस्यों की हल्की सूची पहले से मँगा लेते हैं; खोज फ़ोन पर ही होती है, इसलिए हर अक्षर पर तुरंत सुझाव */
+  var DV_ = {"अ":"a","आ":"a","इ":"i","ई":"i","उ":"u","ऊ":"u","ऋ":"ri","ए":"e","ऐ":"ai","ओ":"o","औ":"au","ऑ":"o","ऍ":"e",
+   "ा":"a","ि":"i","ी":"i","ु":"u","ू":"u","ृ":"ri","े":"e","ै":"ai","ो":"o","ौ":"au","ॉ":"o","ॅ":"e",
+   "ं":"n","ँ":"n","ः":"h","्":"","़":"",
+   "क":"k","ख":"kh","ग":"g","घ":"gh","ङ":"n","च":"ch","छ":"ch","ज":"j","झ":"jh","ञ":"n","ट":"t","ठ":"th","ड":"d","ढ":"dh","ण":"n","त":"t","थ":"th","द":"d","ध":"dh","न":"n","प":"p","फ":"ph","ब":"b","भ":"bh","म":"m","य":"y","र":"r","ल":"l","ळ":"l","व":"v","श":"sh","ष":"sh","स":"s","ह":"h",
+   "\u095c":"d","\u095d":"dh","\u095e":"ph","\u095f":"y","\u0958":"k","\u0959":"kh","\u095a":"g","\u095b":"j",
+   "०":"0","१":"1","२":"2","३":"3","४":"4","५":"5","६":"6","७":"7","८":"8","९":"9"};
+  function skel(s) { var t = String(s == null ? "" : s).normalize("NFC").replace(/\u091c\u094d\u091e/g, "gy").toLowerCase(), o = ""; for (var i = 0; i < t.length; i++) { var ch = t.charAt(i); o += (DV_[ch] !== undefined ? DV_[ch] : ch); } return o.replace(/ee/g, "i").replace(/oo/g, "u").replace(/w/g, "v").replace(/z/g, "j").replace(/f/g, "ph").replace(/q/g, "k").replace(/x/g, "ksh").replace(/c(?!h)/g, "k").replace(/(.)\1+/g, "$1").replace(/a/g, "").replace(/n(?=[pb])/g, "m"); }
+  var HL = null, HLp = null;
+  function loadHL() {
+    if (HL || HLp) return HLp;
+    HLp = call({ step: "hostlist" }).then(function (r) { if (r && r.success && r.list) HL = r.list.map(function (x) { return { name: x[0], gaon: x[1], city: x[2], lo: String(x[0]).toLowerCase(), k: skel(x[0]) }; }); return HL; }).catch(function () { HLp = null; return null; });
+    return HLp;
+  }
+  function localMatch(q) {
+    var lo = q.toLowerCase(), k = /[0-9\u0966-\u096f]/.test(q) ? "" : skel(q), out = [];
+    for (var i = 0; i < HL.length; i++) { var x = HL[i], rank = -1;
+      if (x.lo.indexOf(lo) === 0 || (k && x.k.indexOf(k) === 0)) rank = 0; else if (lo.length >= 2 && (x.lo.indexOf(lo) > -1 || (k.length >= 2 && x.k.indexOf(k) > -1))) rank = 1;
+      if (rank >= 0) out.push({ x: x, r: rank }); }
+    out.sort(function (a, b) { return a.r - b.r; }); return out.slice(0, 6).map(function (o) { return o.x; });
+  }
+  function showList(box, list, pick) {
+    box.innerHTML = "";
+    list.forEach(function (x) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "sg"; b.appendChild(document.createTextNode(x.name));
+      var sp = document.createElement("span"); sp.textContent = [x.gaon, x.city].filter(Boolean).join(", "); b.appendChild(sp);
+      b.onclick = function () { box.innerHTML = ""; pick(x); }; box.appendChild(b);
+    });
+  }
+  function suggest(inpId, boxId, pick) {
+    var t = 0;
+    $(inpId).addEventListener("input", function () {
+      clearTimeout(t); var q = $(inpId).value.trim(), box = $(boxId); if (!q) { box.innerHTML = ""; return; }
+      if (HL) { showList(box, localMatch(q), pick); return; }             /* सूची तैयार है: तुरंत */
+      var p = loadHL();
+      if (p) p.then(function (L) { if (L && $(inpId).value.trim() === q) showList(box, localMatch(q), pick); else if (!L) fallback(); });
+      function fallback() {                                                /* सूची न आ पाई तो पुराना तरीका */
+        if (q.length < 2) return;
+        t = setTimeout(function () { call({ step: "hosts", q: q }).then(function (r) { if ($(inpId).value.trim() !== q) return; showList(box, ((r && r.list) || []), pick); }).catch(function () {}); }, 250);
+      }
+    });
+  }
+  $("mobile").addEventListener("focus", loadHL);
+  suggest("gName", "gSugN", function (x) { $("gName").value = x.name; fillPlace(x); });
+  suggest("gHost", "gSug", function (x) { $("gHost").value = x.name; fillPlace(x); });
+  init();
+})();
+</script>
+</body>
+</html>

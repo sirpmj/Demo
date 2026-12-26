@@ -1,0 +1,25 @@
+{
+  "id": "./index.html",
+  "name": "श्री डेमो समाज-डेमो नगर",
+  "short_name": "SMPsApp",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "Logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "Logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#4a90e2",
+  "scope": "./",
+  "description": "श्री डेमो समाज-डेमो नगर",
+  "background_color": "#ffffff"
+}
