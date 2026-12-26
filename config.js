@@ -8,7 +8,7 @@ window.CONFIG = {
   var cfg = {};
   try { cfg = JSON.parse(localStorage.getItem("cfg_" + CONFIG.SHEET_ID) || "{}"); } catch (e) {}
   var MAP = [["डेमो समाज", "SamajName"], ["DEMO SAMAJ", "BankAccName"], ["डेमो नगर", "City"], ["9000000000", "ContactPhone"],
-    ["डेमो क्षेत्र", "Region"], ["डेमोजाति", "Community"], ["डेमोदेव", "Devta"], ["डेमो भवन", "EventVenue"], ["डेमो तारीख", "EventDate"],
+    ["डेमो क्षेत्र", "Region"], ["डेमोजाति", "Community"], ["डेमोदेव", "Devta"], ["डेमो भवन", "EventVenue"], ["डेमो तारीख", "EventDate"], ["डेमो पंजीकरण", "RegNo"],
     ["Demo Nagar", "CityEnglish"], ["Demo Region", "RegionEnglish"], ["Demo Community", "CommunityEnglish"], ["Demo Hall", "EventVenueEnglish"]];
   function swap(s) {
     MAP.forEach(function (m) { if (cfg[m[1]] || cfg._ok) s = s.split(m[0]).join(cfg[m[1]] || ""); });
@@ -62,11 +62,24 @@ window.CONFIG = {
         window.applyCfg(s);
       }).catch(function () {});
   }
+  /* print wale naye window / iframe mein bhi Sheet ke naam */
+  function hook(w) {
+    try {
+      if (!w || w.__swapped) return w;
+      w.__swapped = true;
+      var d = w.document, wr = d.write.bind(d), pr = w.print.bind(w);
+      d.write = function (s) { return wr(swap(String(s))); };
+      w.print = function () { try { walk(w.document.body); w.document.title = swap(w.document.title); } catch (e) {} return pr(); };
+    } catch (e) {}
+    return w;
+  }
+  var fd = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, "contentWindow");
+  if (fd) Object.defineProperty(HTMLIFrameElement.prototype, "contentWindow", { configurable: true, get: function () { return hook(fd.get.call(this)); } });
   var open0 = window.open;
   window.open = function (u) {
     var a = [].slice.call(arguments);
     if (typeof u === "string" && /wa\.me|whatsapp/.test(u)) a[0] = u.replace(/([?&]text=)([^&]*)/, function (m, k, v) { return k + encodeURIComponent(swap(decodeURIComponent(v))); });
-    return open0.apply(window, a);
+    return hook(open0.apply(window, a));
   };
   document.addEventListener("DOMContentLoaded", function () {
     paint();
